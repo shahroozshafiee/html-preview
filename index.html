@@ -1,0 +1,849 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --b:#0a0a08;--c1:#111110;--c2:#1a1a16;--c3:#1f1f1a;
+  --gold:#f0a500;--gold2:rgba(240,165,0,0.15);--gold3:rgba(240,165,0,0.35);
+  --w:#f0ece3;--m:rgba(240,236,227,0.45);--m2:rgba(240,236,227,0.22);--m3:rgba(240,236,227,0.1);
+  --br:rgba(255,255,255,0.08);--br2:rgba(255,255,255,0.13);
+  --green:#4a9e6e;--green2:rgba(74,158,110,0.18);
+  --r:26px;--rs:14px;--rx:8px;
+}
+body,.root{background:var(--b);font-family:'Sora',sans-serif;color:var(--w)}
+
+.root{padding:0 0 60px}
+
+.hero{text-align:center;padding:52px 24px 40px;border-bottom:0.5px solid var(--br)}
+.hero-logo{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;background:var(--gold);border-radius:13px;margin-bottom:14px}
+.hero-wm{font-size:11px;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;display:block;margin-bottom:5px;font-weight:500}
+.hero-tag{font-size:12px;color:var(--m2);letter-spacing:0.08em}
+.hero-title{font-family:'DM Serif Display',serif;font-size:28px;color:var(--w);line-height:1.2;margin:20px auto 8px;max-width:520px}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-sub{font-size:13px;color:var(--m);max-width:380px;margin:0 auto 28px;line-height:1.6}
+
+.flow-nav{display:flex;justify-content:center;gap:0;background:var(--c2);border:0.5px solid var(--br2);border-radius:40px;padding:4px;margin:0 auto 32px;width:fit-content;flex-wrap:wrap;max-width:90%}
+.flow-btn{padding:8px 16px;background:transparent;border:none;font-family:'Sora',sans-serif;font-size:10px;letter-spacing:0.1em;color:var(--m2);cursor:pointer;border-radius:30px;transition:all 0.25s;text-transform:uppercase;white-space:nowrap}
+.flow-btn.on{background:var(--gold);color:var(--b);font-weight:500}
+
+.stage{display:none;animation:fadeUp 0.35s ease forwards}
+.stage.show{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+.scene{max-width:680px;margin:0 auto;padding:0 16px}
+.scene-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.scene-row.three{grid-template-columns:1fr 1fr 1fr}
+.scene-row.solo{grid-template-columns:1fr;max-width:320px;margin:0 auto}
+
+.phone{background:var(--c1);border-radius:var(--r);border:1px solid var(--br2);overflow:hidden;min-height:480px;display:flex;flex-direction:column}
+.phone.tall{min-height:560px}
+.phone.short{min-height:380px}
+
+.notch{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px;flex-shrink:0}
+.ptime{font-size:11px;font-weight:500;color:var(--w);letter-spacing:0.05em}
+.pdots{display:flex;gap:4px}
+.pd{width:4px;height:4px;border-radius:50%;background:var(--m3)}
+.pd.on{background:var(--gold)}
+
+.slabel{font-size:8px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);padding:0 20px 6px;font-weight:500;flex-shrink:0}
+.sbody{flex:1;padding:4px 20px 20px;display:flex;flex-direction:column}
+
+.eyebrow{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--m2);margin-bottom:5px}
+.headline{font-family:'DM Serif Display',serif;font-size:21px;line-height:1.2;color:var(--w);margin-bottom:4px}
+.headline em{font-style:italic;color:var(--gold)}
+.hdiv{height:0.5px;background:var(--br);margin:12px 0}
+
+.card{background:var(--c2);border-radius:var(--rs);border:0.5px solid var(--br2);padding:13px 14px;margin-bottom:9px}
+
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--gold2);border:0.5px solid var(--gold3);border-radius:20px;padding:3px 10px;font-size:9px;font-weight:500;color:var(--gold);letter-spacing:0.08em;margin-bottom:7px}
+.pill-dot{width:5px;height:5px;border-radius:50%;background:var(--gold);animation:blink 2s ease infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.35}}
+
+.card-title{font-size:15px;font-weight:500;color:var(--w);margin-bottom:3px;line-height:1.3}
+.card-sub{font-size:11px;color:var(--m);line-height:1.5;margin-bottom:10px}
+
+.bar-track{height:3px;background:var(--br2);border-radius:2px;overflow:hidden;margin-bottom:4px}
+.bar-fill{height:100%;border-radius:2px;background:var(--gold)}
+.bar-fill.g{background:var(--green)}
+.bar-meta{display:flex;justify-content:space-between;font-size:9px;color:var(--m2)}
+
+.meta2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.mb{background:var(--c3);border-radius:var(--rx);padding:8px 10px}
+.mb-lbl{font-size:8px;color:var(--m2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:2px}
+.mb-val{font-size:11px;color:var(--w);font-weight:500}
+.mb-val.g{color:var(--gold)}
+
+.wdots{display:flex;gap:4px;margin-top:11px;padding:0 1px}
+.wdot{flex:1;text-align:center}
+.wp{width:7px;height:7px;border-radius:50%;margin:0 auto 3px;background:var(--br2)}
+.wp.calm{background:var(--green)}
+.wp.noted{background:var(--gold)}
+.wp.today{background:var(--gold);box-shadow:0 0 7px rgba(240,165,0,0.5)}
+.wp.future{background:transparent;border:0.5px solid var(--br2)}
+.wd{font-size:8px;color:var(--m2)}
+
+.btn-pri{width:100%;padding:14px;background:var(--gold);color:var(--b);border:none;border-radius:var(--rx);font-family:'Sora',sans-serif;font-size:13px;font-weight:500;letter-spacing:0.04em;cursor:pointer;margin-bottom:7px}
+.btn-sec{width:100%;padding:13px;background:transparent;color:var(--m);border:0.5px solid var(--br2);border-radius:var(--rx);font-family:'Sora',sans-serif;font-size:13px;cursor:pointer;margin-bottom:7px}
+.btn-ghost{width:100%;padding:7px;background:transparent;color:var(--m2);border:none;font-family:'Sora',sans-serif;font-size:9px;letter-spacing:0.15em;cursor:pointer;text-transform:uppercase}
+
+.pause-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 0}
+.pause-lbl{font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:var(--m);margin-bottom:6px}
+.pause-amt{font-family:'DM Serif Display',serif;font-size:54px;color:var(--gold);letter-spacing:-0.02em;line-height:1;margin-bottom:3px;font-weight:400}
+.pause-cat{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--m2);margin-bottom:16px}
+.pause-ins{font-size:12px;line-height:1.6;color:var(--m);max-width:210px;margin-bottom:4px}
+.pause-ins strong{color:var(--gold);font-weight:500}
+.pause-foot{font-size:10px;color:var(--m2);font-style:italic}
+
+.ring-wrap{width:90px;height:90px;margin:0 auto 20px;position:relative}
+.ring-svg{width:90px;height:90px}
+.ring-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'DM Serif Display',serif;font-size:26px;color:var(--gold);line-height:1}
+.ring-lbl{font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--m2);margin-top:-2px}
+
+.adv-head{display:flex;align-items:center;gap:9px;margin-bottom:14px}
+.adv-av{width:34px;height:34px;background:var(--gold);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.adv-name{font-size:11px;font-weight:500;color:var(--w);letter-spacing:0.04em}
+.adv-sub{font-size:8px;color:var(--gold);letter-spacing:0.1em}
+
+.msg{margin-bottom:11px}
+.msg-t{font-size:8px;color:var(--m2);letter-spacing:0.1em;margin-bottom:3px}
+.bubble{background:var(--c2);border:0.5px solid var(--br);border-radius:4px 13px 13px 13px;padding:9px 11px;font-size:11px;line-height:1.6;color:var(--m)}
+.bubble strong{color:var(--gold);font-weight:500}
+.reply-chip{display:inline-flex;margin-top:7px;background:var(--c3);border:0.5px solid var(--gold3);border-radius:20px;padding:4px 11px;font-size:10px;color:var(--gold);cursor:pointer}
+
+.why-box{background:var(--c2);border-radius:var(--rx);border:0.5px solid var(--br);padding:9px 11px;margin-top:8px}
+.why-lbl{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.why-row{display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:0.5px solid var(--br)}
+.why-row:last-child{border:none}
+.wk{color:var(--m2)}.wv{color:var(--w);font-weight:500}
+
+.adv-input{display:flex;align-items:center;background:var(--c2);border:0.5px solid var(--br2);border-radius:20px;padding:7px 12px;margin-top:auto;gap:7px}
+.adv-ph{flex:1;font-size:10px;color:var(--m2);font-style:italic}
+.adv-send{width:22px;height:22px;border-radius:50%;background:var(--gold2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+
+.wk-num{font-family:'DM Serif Display',serif;font-size:60px;color:var(--gold);line-height:1;margin-bottom:4px}
+.wk-ctx{font-size:12px;color:var(--m);margin-bottom:16px}
+.wi{display:flex;justify-content:space-between;align-items:flex-start;padding:10px 0;border-bottom:0.5px solid var(--br)}
+.wi:last-child{border:none}
+.wi-ttl{font-size:11px;color:var(--w);margin-bottom:2px}
+.wi-dsc{font-size:9px;color:var(--m2);line-height:1.4}
+.wi-badge{font-size:10px;font-weight:500;flex-shrink:0;margin-left:8px}
+.held{color:var(--gold)}.better{color:var(--green)}.noticed{color:var(--m2)}
+.btn-reset{width:100%;padding:12px;background:transparent;color:var(--m2);border:0.5px solid var(--br2);border-radius:var(--rx);font-family:'Sora',sans-serif;font-size:10px;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;margin-top:12px}
+
+.pat-card{background:var(--c2);border-radius:var(--rs);border:0.5px solid var(--br);padding:11px 13px;margin-bottom:7px}
+.pat-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.pat-name{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;color:var(--w);font-weight:500}
+.chip{font-size:8px;letter-spacing:0.06em;padding:2px 7px;border-radius:20px;font-weight:500}
+.chip.hi{background:var(--gold2);color:var(--gold);border:0.5px solid var(--gold3)}
+.chip.med{background:var(--m3);color:var(--m);border:0.5px solid var(--br2)}
+.chip.lo{background:var(--green2);color:var(--green);border:0.5px solid rgba(74,158,110,0.25)}
+.pat-desc{font-size:10px;color:var(--m);line-height:1.5;margin-bottom:7px}
+.pat-row{display:flex;gap:10px}
+.pi{flex:1}
+.pi-l{font-size:7px;letter-spacing:0.15em;text-transform:uppercase;color:var(--m2);margin-bottom:1px}
+.pi-v{font-size:9px;color:var(--m)}
+.trend-up{color:#e07855}.trend-dn{color:var(--green)}.trend-fl{color:var(--m2)}
+
+.trust-box{background:var(--c2);border-radius:var(--rs);border:0.5px solid var(--br2);padding:13px 14px;margin-bottom:9px}
+.trust-hd{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.trust-row{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:0.5px solid var(--br)}
+.trust-row:last-child{border:none}
+.trust-num{font-size:9px;color:var(--gold);font-weight:500;flex-shrink:0;width:18px}
+.trust-body .trust-title{font-size:11px;color:var(--w);margin-bottom:2px}
+.trust-body .trust-desc{font-size:9px;color:var(--m2);line-height:1.4}
+.trust-toggle{width:28px;height:15px;background:var(--green);border-radius:8px;margin-left:auto;flex-shrink:0;display:flex;align-items:center;justify-content:flex-end;padding:2px}
+.toggle-knob{width:11px;height:11px;border-radius:50%;background:var(--b)}
+
+.mode-item{padding:11px 0;border-bottom:0.5px solid var(--br);cursor:pointer}
+.mode-item:last-child{border:none}
+.mode-item.sel .mode-name{color:var(--gold)}
+.mode-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}
+.mode-name{font-size:13px;font-weight:500;color:var(--w)}
+.mode-tag{font-size:8px;letter-spacing:0.1em;color:var(--gold);border:0.5px solid var(--gold3);padding:2px 6px;border-radius:20px}
+.mode-desc{font-size:10px;color:var(--m2);line-height:1.4}
+.trust-pips{display:flex;gap:3px;margin-top:5px}
+.tpip{height:2px;flex:1;border-radius:1px;background:var(--br2)}
+.tpip.on{background:var(--gold)}
+.gate-notice{font-size:8px;color:var(--m2);text-align:center;padding:9px 0 0;letter-spacing:0.05em;line-height:1.6;border-top:0.5px solid var(--br);margin-top:5px}
+
+.notif-wrap{background:var(--c1);border-radius:var(--r);border:1px solid var(--br2);padding:20px;min-height:340px}
+.notif-phone-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.notif-time-big{font-family:'DM Serif Display',serif;font-size:48px;color:var(--w);line-height:1;font-weight:400}
+.notif-date{font-size:11px;color:var(--m);margin-top:2px}
+.notif-card{background:rgba(255,255,255,0.07);border:0.5px solid var(--br2);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.notif-app{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.notif-icon{width:22px;height:22px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center}
+.notif-app-name{font-size:10px;color:var(--m);letter-spacing:0.05em}
+.notif-body{font-size:12px;color:var(--w);line-height:1.5}
+.notif-body strong{color:var(--gold);font-weight:500}
+.notif-time-sm{font-size:9px;color:var(--m2);margin-top:4px}
+.notif-card.dim{opacity:0.5}
+
+.ob-q{font-size:14px;font-weight:500;color:var(--w);line-height:1.4;margin-bottom:20px;text-align:center}
+.ob-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.ob-opt{background:var(--c2);border:0.5px solid var(--br2);border-radius:var(--rx);padding:12px;cursor:pointer;text-align:left;transition:all 0.2s}
+.ob-opt.chosen{background:var(--gold2);border-color:var(--gold3)}
+.ob-opt-icon{font-size:16px;margin-bottom:5px;color:var(--m2)}
+.ob-opt.chosen .ob-opt-icon{color:var(--gold)}
+.ob-opt-label{font-size:11px;color:var(--w);font-weight:500;margin-bottom:2px}
+.ob-opt-desc{font-size:9px;color:var(--m2);line-height:1.4}
+.ob-step{display:flex;justify-content:center;gap:5px;margin-bottom:16px}
+.ob-pip{width:5px;height:5px;border-radius:50%;background:var(--br2)}
+.ob-pip.on{background:var(--gold)}
+.ob-cta{font-size:9px;color:var(--m2);text-align:center;margin-top:8px;letter-spacing:0.05em}
+
+.sc-strip{display:flex;justify-content:center;gap:3px;margin:0 0 12px;flex-wrap:wrap}
+.sc-lbl{font-size:9px;letter-spacing:0.15em;color:var(--m2);text-transform:uppercase;text-align:center;margin-bottom:20px}
+
+.anno{background:var(--c2);border-radius:var(--rs);border:0.5px solid var(--br2);padding:12px 14px}
+.anno-title{font-size:11px;font-weight:500;color:var(--gold);margin-bottom:4px;letter-spacing:0.05em}
+.anno-body{font-size:11px;color:var(--m);line-height:1.6}
+.anno-body strong{color:var(--w);font-weight:500}
+
+.stage-hd{text-align:center;margin-bottom:24px}
+.stage-n{font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+.stage-title{font-family:'DM Serif Display',serif;font-size:24px;color:var(--w);margin-bottom:5px}
+.stage-title em{font-style:italic;color:var(--gold)}
+.stage-sub{font-size:12px;color:var(--m);line-height:1.5;max-width:440px;margin:0 auto}
+
+.annos-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.annos-grid.three{grid-template-columns:1fr 1fr 1fr}
+
+@media(max-width:520px){
+  .scene-row{grid-template-columns:1fr}
+  .scene-row.three{grid-template-columns:1fr}
+  .annos-grid{grid-template-columns:1fr}
+  .annos-grid.three{grid-template-columns:1fr}
+  .ob-opts{grid-template-columns:1fr}
+}
+</style>
+
+<div class="root">
+<h2 class="sr-only">GATE — Complete investor-ready UI system. Ten interactive screens: onboarding, home forecast, the pause, pause countdown, notification system, patterns, advisor, weekly reflection, trust and privacy, and friction modes.</h2>
+
+<div class="hero">
+  <div class="hero-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+      <path d="M4 4 H24 V10 H10 V24 H4 Z M13 14 H18 V24 H13 Z M18 14 H24 V18 H18 Z" fill="#0a0a08"/>
+    </svg>
+  </div>
+  <span class="hero-wm">G A T E</span>
+  <span class="hero-tag">Think before you tap.</span>
+  <div class="hero-title">The complete product experience.<br><em>Every screen. Every moment.</em></div>
+  <div class="hero-sub">Click any screen below to explore the full UI — from first open to weekly reflection.</div>
+</div>
+
+<div style="padding:28px 16px 0">
+  <div class="flow-nav" id="nav">
+    <button class="flow-btn on" onclick="show('onboard',this)">Onboarding</button>
+    <button class="flow-btn" onclick="show('home',this)">Home</button>
+    <button class="flow-btn" onclick="show('pause',this)">The Pause</button>
+    <button class="flow-btn" onclick="show('countdown',this)">60s Breath</button>
+    <button class="flow-btn" onclick="show('notif',this)">Notifications</button>
+    <button class="flow-btn" onclick="show('patterns',this)">Patterns</button>
+    <button class="flow-btn" onclick="show('advisor',this)">Advisor</button>
+    <button class="flow-btn" onclick="show('weekly',this)">Weekly</button>
+    <button class="flow-btn" onclick="show('trust',this)">Trust</button>
+    <button class="flow-btn" onclick="show('modes',this)">Modes</button>
+  </div>
+</div>
+
+<!-- ══ ONBOARDING ══ -->
+<div class="stage show" id="s-onboard">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 01 / 10</div>
+    <div class="stage-title">Start with <em>feeling,</em> not finances.</div>
+    <div class="stage-sub">Onboarding never asks for a budget. It starts with behavioral reflection — creating emotional resonance before a single number appears.</div>
+  </div>
+  <div class="scene-row three">
+    <div class="phone short">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">01 — Welcome</div>
+      <div class="sbody">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 0">
+          <div style="width:42px;height:42px;background:var(--gold);border-radius:11px;margin-bottom:16px;display:flex;align-items:center;justify-content:center">
+            <svg width="22" height="22" viewBox="0 0 28 28" fill="none"><path d="M4 4 H24 V10 H10 V24 H4 Z M13 14 H18 V24 H13 Z M18 14 H24 V18 H18 Z" fill="#0a0a08"/></svg>
+          </div>
+          <div style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--w);margin-bottom:6px;line-height:1.2">A quiet layer.<br><em style="color:var(--gold)">Between impulse<br>and tap.</em></div>
+          <div style="font-size:11px;color:var(--m);line-height:1.6;margin-bottom:20px">GATE notices spending patterns before they repeat — gently, without judgment.</div>
+          <button class="btn-pri" style="width:100%">Begin</button>
+          <div style="font-size:9px;color:var(--m2);margin-top:10px;line-height:1.5">No budgets. No scoring. No guilt.</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone short">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd on"></div><div class="pd"></div></div></div>
+      <div class="slabel">02 — What feels hardest?</div>
+      <div class="sbody">
+        <div style="margin-bottom:12px">
+          <div class="ob-step"><div class="ob-pip"></div><div class="ob-pip on"></div><div class="ob-pip"></div><div class="ob-pip"></div></div>
+          <div class="ob-q">What type of spending usually feels hardest to catch?</div>
+          <div class="ob-opts">
+            <div class="ob-opt chosen" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">🌙</div>
+              <div class="ob-opt-label">Late night</div>
+              <div class="ob-opt-desc">Ordering when tired or scrolling</div>
+            </div>
+            <div class="ob-opt" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">📱</div>
+              <div class="ob-opt-label">In the moment</div>
+              <div class="ob-opt-desc">Tapping without thinking</div>
+            </div>
+            <div class="ob-opt" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">🛍</div>
+              <div class="ob-opt-label">Browsing</div>
+              <div class="ob-opt-desc">Things I didn't plan to buy</div>
+            </div>
+            <div class="ob-opt" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">😔</div>
+              <div class="ob-opt-label">After a hard day</div>
+              <div class="ob-opt-desc">Spending to feel better</div>
+            </div>
+          </div>
+          <button class="btn-pri">Continue</button>
+          <div class="ob-cta">No wrong answers — this just helps GATE notice the right moments.</div>
+        </div>
+      </div>
+    </div>
+    <div class="phone short">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd on"></div><div class="pd on"></div></div></div>
+      <div class="slabel">03 — When does it happen?</div>
+      <div class="sbody">
+        <div style="margin-bottom:12px">
+          <div class="ob-step"><div class="ob-pip"></div><div class="ob-pip"></div><div class="ob-pip"></div><div class="ob-pip on"></div></div>
+          <div class="ob-q">When do you tend to spend without meaning to?</div>
+          <div class="ob-opts">
+            <div class="ob-opt chosen" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">🌙</div>
+              <div class="ob-opt-label">Late nights</div>
+              <div class="ob-opt-desc">After 10pm or 11pm</div>
+            </div>
+            <div class="ob-opt" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">🗓</div>
+              <div class="ob-opt-label">Weekends</div>
+              <div class="ob-opt-desc">Friday and Saturday mostly</div>
+            </div>
+            <div class="ob-opt" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">💸</div>
+              <div class="ob-opt-label">After payday</div>
+              <div class="ob-opt-desc">First few days of the month</div>
+            </div>
+            <div class="ob-opt" onclick="this.classList.toggle('chosen')">
+              <div class="ob-opt-icon">😩</div>
+              <div class="ob-opt-label">Stressful days</div>
+              <div class="ob-opt-desc">When I need a release</div>
+            </div>
+          </div>
+          <button class="btn-pri">Set up GATE</button>
+          <div class="ob-cta">GATE learns from your patterns — not just your answers here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid three" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">No budget questions</div><div class="anno-body">Onboarding never asks how much you earn or want to save. It starts with <strong>behavior, not numbers</strong> — creating emotional buy-in before the app connects to Open Banking.</div></div>
+    <div class="anno"><div class="anno-title">Choices are interactive</div><div class="anno-body">Tap any card to select it. Multiple answers allowed. The framing is <strong>human and non-judgmental</strong> — "after a hard day" not "emotional spending."</div></div>
+    <div class="anno"><div class="anno-title">Trust built immediately</div><div class="anno-body">"No wrong answers" reassures the user this isn't surveillance. <strong>GATE feels like a friend asking questions,</strong> not a system collecting data.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="stage" id="s-home">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 02 / 10</div>
+    <div class="stage-title">A behavioral <em>weather forecast.</em></div>
+    <div class="stage-sub">No balance shown. No transaction list. The home predicts difficult moments before they arrive — not after they've happened.</div>
+  </div>
+  <div class="scene-row">
+    <div class="phone">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">Home — typical calm state</div>
+      <div class="sbody">
+        <div class="eyebrow">Friday · 9 Aug</div>
+        <div class="headline">Tonight might be a <em>harder</em> moment.</div>
+        <div class="hdiv"></div>
+        <div class="card">
+          <div class="pill"><span class="pill-dot"></span>Worth noting tonight</div>
+          <div class="card-title">Friday evening · Dining</div>
+          <div class="card-sub">You've used most of this week's dining amount. Fridays tend to run higher.</div>
+          <div class="bar-track"><div class="bar-fill" style="width:82%"></div></div>
+          <div class="bar-meta"><span>This week</span><span>82% used</span></div>
+          <div class="meta2">
+            <div class="mb"><div class="mb-lbl">Usually happens</div><div class="mb-val g">~23:30</div></div>
+            <div class="mb"><div class="mb-lbl">Next likely</div><div class="mb-val">Late delivery</div></div>
+          </div>
+        </div>
+        <div class="wdots">
+          <div class="wdot"><div class="wp calm"></div><div class="wd">M</div></div>
+          <div class="wdot"><div class="wp calm"></div><div class="wd">T</div></div>
+          <div class="wdot"><div class="wp calm"></div><div class="wd">W</div></div>
+          <div class="wdot"><div class="wp noted"></div><div class="wd">T</div></div>
+          <div class="wdot"><div class="wp today"></div><div class="wd">F</div></div>
+          <div class="wdot"><div class="wp future"></div><div class="wd">S</div></div>
+          <div class="wdot"><div class="wp future"></div><div class="wd">S</div></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:10px;font-size:9px;letter-spacing:0.1em;color:var(--m2)">
+          <span>Week 47</span><span style="color:rgba(240,165,0,0.6)">Gentle mode</span>
+        </div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="notch"><span class="ptime">20:15</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">Home — quiet evening state</div>
+      <div class="sbody">
+        <div class="eyebrow">Monday · 12 Aug</div>
+        <div class="headline" style="font-size:18px;color:var(--m)">Nothing to flag right now.</div>
+        <div class="hdiv"></div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px 0">
+          <div style="width:56px;height:56px;background:var(--c2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:14px;border:0.5px solid var(--br2)">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><circle cx="11" cy="11" r="8" stroke="rgba(240,165,0,0.4)" stroke-width="1.5"/><path d="M11 7 V11 L14 14" stroke="rgba(240,165,0,0.7)" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div style="font-size:13px;color:var(--w);margin-bottom:5px;font-weight:500">Enjoy your evening.</div>
+          <div style="font-size:11px;color:var(--m2);line-height:1.6;max-width:180px">Monday evenings tend to be calm. GATE will let you know if anything comes up.</div>
+        </div>
+        <div style="background:var(--c2);border-radius:var(--rs);border:0.5px solid var(--br);padding:12px;margin-top:auto">
+          <div style="font-size:9px;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:5px">This week so far</div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:0.5px solid var(--br)"><span style="color:var(--m2)">Calm moments</span><span style="color:var(--green);font-weight:500">3</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:11px;padding:3px 0"><span style="color:var(--m2)">Worth-noting moments</span><span style="color:var(--w);font-weight:500">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">Two home states</div><div class="anno-body">Most of the time GATE is quiet — "Enjoy your evening." This makes the alert state feel <strong>earned and specific,</strong> not constant background noise.</div></div>
+    <div class="anno"><div class="anno-title">No balance, ever</div><div class="anno-body">The home screen deliberately omits account balance, transactions, and spend totals. <strong>These answer the wrong question.</strong> GATE answers: what's about to happen?</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ PAUSE ══ -->
+<div class="stage" id="s-pause">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 03 / 10</div>
+    <div class="stage-title">A conscious beat.<br><em>Never a block.</em></div>
+    <div class="stage-sub">The emotional center of the product. Cinematic, calm, and always gives the user full control. Continue is prominent — GATE never restricts.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">22:47</span><div class="pdots"><div class="pd on"></div><div class="pd on"></div><div class="pd"></div></div></div>
+      <div class="slabel">03 / 10 — The Pause</div>
+      <div class="sbody">
+        <div class="pause-center">
+          <div style="width:38px;height:38px;background:var(--gold);border-radius:10px;margin-bottom:18px;display:flex;align-items:center;justify-content:center">
+            <svg width="20" height="20" viewBox="0 0 28 28" fill="none"><path d="M4 4 H24 V10 H10 V24 H4 Z M13 14 H18 V24 H13 Z M18 14 H24 V18 H18 Z" fill="#0a0a08"/></svg>
+          </div>
+          <div class="pause-lbl">One moment.</div>
+          <div class="pause-amt">$340</div>
+          <div class="pause-cat">Restaurant · CBD</div>
+          <div class="hdiv" style="width:100%;margin:10px 0"></div>
+          <div class="pause-ins">You've used <strong>73%</strong> of this week's dining amount.</div>
+          <div class="pause-ins" style="margin-top:4px">Friday evenings tend to run higher than usual.</div>
+          <div class="pause-foot" style="margin-top:8px">Just naming it.</div>
+        </div>
+        <div>
+          <button class="btn-pri">Continue</button>
+          <button class="btn-sec">Pause 60 seconds</button>
+          <button class="btn-ghost">— why am i seeing this?</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid three" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">Continue is always first</div><div class="anno-body">The gold primary button is <strong>Continue — always.</strong> GATE never makes pausing feel mandatory. Adult product, adult defaults.</div></div>
+    <div class="anno"><div class="anno-title">The insight formula</div><div class="anno-body">One specific, observable fact. <strong>"73% of this week's dining."</strong> Not a judgment. Not a warning. Just a mirror held up, gently.</div></div>
+    <div class="anno"><div class="anno-title">Why am I seeing this?</div><div class="anno-body">The ghost link below always surfaces raw data — time, category, history. <strong>Nothing hidden.</strong> The user can always understand exactly why GATE showed up.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ COUNTDOWN ══ -->
+<div class="stage" id="s-countdown">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 04 / 10</div>
+    <div class="stage-title">The 60-second <em>breath.</em></div>
+    <div class="stage-sub">When the user taps "Pause 60 seconds," this is what they see. Cinematic. Minimal. A living breath — nothing else. The ring counts down slowly.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">22:47</span><div class="pdots"><div class="pd on"></div><div class="pd on"></div><div class="pd on"></div></div></div>
+      <div class="slabel">04 / 10 — 60s Breath</div>
+      <div class="sbody">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0">
+          <div class="ring-wrap">
+            <svg class="ring-svg" viewBox="0 0 90 90" id="ring-svg">
+              <circle cx="45" cy="45" r="38" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
+              <circle cx="45" cy="45" r="38" fill="none" stroke="#f0a500" stroke-width="3" stroke-linecap="round"
+                stroke-dasharray="238.76" stroke-dashoffset="0" id="ring-progress" transform="rotate(-90 45 45)"/>
+            </svg>
+            <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center">
+              <div class="ring-num" id="ring-num">60</div>
+            </div>
+          </div>
+          <div style="font-size:9px;letter-spacing:0.25em;text-transform:uppercase;color:var(--m2);margin-bottom:18px">seconds</div>
+          <div style="font-family:'DM Serif Display',serif;font-size:17px;color:var(--w);margin-bottom:6px;line-height:1.3">No rush.</div>
+          <div style="font-size:11px;color:var(--m);line-height:1.6;max-width:200px">This moment is yours. Continue when you're ready — or let the pause run its course.</div>
+        </div>
+        <div>
+          <button class="btn-pri" onclick="resetRing()">Continue anyway</button>
+          <div style="font-size:9px;color:var(--m2);text-align:center;margin-top:8px;letter-spacing:0.05em">GATE will remember you paused here.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">The cinematic moment</div><div class="anno-body">The countdown ring is the most emotionally powerful surface in the product. <strong>Slow. Intentional. Breathing.</strong> No text except the seconds. No noise. Just space.</div></div>
+    <div class="anno"><div class="anno-title">Always skippable</div><div class="anno-body">"Continue anyway" is always there. The pause is an <strong>invitation, not a wall.</strong> Most users who tap it let it run — the act of waiting creates the awareness by itself.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ NOTIFICATIONS ══ -->
+<div class="stage" id="s-notif">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 05 / 10</div>
+    <div class="stage-title">Notifications that feel<br><em>like a friend.</em></div>
+    <div class="stage-sub">The lock screen is where GATE first appears. Tone is everything. Never alarming. Never commanding. A quiet observation, at the right moment.</div>
+  </div>
+  <div class="scene-row">
+    <div class="notif-wrap">
+      <div class="notif-phone-top">
+        <div>
+          <div class="notif-time-big">23:14</div>
+          <div class="notif-date">Friday, 9 August</div>
+        </div>
+        <div style="font-size:9px;color:var(--m2);letter-spacing:0.1em;text-align:right">No SIM<br>Wi-Fi</div>
+      </div>
+      <div class="notif-card">
+        <div class="notif-app">
+          <div class="notif-icon"><svg width="14" height="14" viewBox="0 0 28 28" fill="none"><path d="M4 4 H24 V10 H10 V24 H4 Z M13 14 H18 V24 H13 Z M18 14 H24 V18 H18 Z" fill="#0a0a08"/></svg></div>
+          <span class="notif-app-name">GATE</span>
+        </div>
+        <div class="notif-body">Looks like tonight might be a <strong>harder moment.</strong> Friday evenings tend to run higher — just worth knowing.</div>
+        <div class="notif-time-sm">now</div>
+      </div>
+      <div class="notif-card dim">
+        <div class="notif-app">
+          <div class="notif-icon" style="background:rgba(240,165,0,0.4)"><svg width="14" height="14" viewBox="0 0 28 28" fill="none"><path d="M4 4 H24 V10 H10 V24 H4 Z M13 14 H18 V24 H13 Z M18 14 H24 V18 H18 Z" fill="#0a0a08"/></svg></div>
+          <span class="notif-app-name">GATE · earlier today</span>
+        </div>
+        <div class="notif-body" style="opacity:0.6">One moment before you tap. This type of spending usually feels different in the morning.</div>
+        <div class="notif-time-sm">2h ago</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div class="anno" style="flex:1"><div class="anno-title">Notification 1 — Pre-event</div><div class="anno-body">Sent 30–60 min before a likely harder moment. <strong>"Looks like tonight might be harder."</strong> Observation, not warning. The user feels noticed, not watched.</div></div>
+      <div class="anno" style="flex:1"><div class="anno-title">Notification 2 — At the moment</div><div class="anno-body"><strong>"One moment before you tap."</strong> Surfaces when the purchase is about to complete. Calm. Specific. Never urgent. The user always feels in control.</div></div>
+      <div class="anno" style="flex:1"><div class="anno-title">What GATE never sends</div><div class="anno-body"><strong>Never:</strong> "Warning!" · "You're overspending!" · "Risk detected!" · "You've exceeded your budget." No fear language. No shame. Ever.</div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══ PATTERNS ══ -->
+<div class="stage" id="s-patterns">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 06 / 10</div>
+    <div class="stage-title">Where awareness<br>is <em>fading.</em></div>
+    <div class="stage-sub">Ordered by where awareness is most fragile — not where spend is highest. Trigger language is behavioral, not financial.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">06 / 10 — Things we noticed</div>
+      <div class="sbody">
+        <div class="eyebrow">Things we noticed · Week 47</div>
+        <div class="headline">Where awareness is <em>fading.</em></div>
+        <div class="hdiv"></div>
+        <div class="pat-card">
+          <div class="pat-hd"><span class="pat-name">Dining</span><span class="chip hi">Worth watching</span></div>
+          <div class="pat-desc">Friday evenings account for most of your dining this week. Social settings seem to be the main trigger.</div>
+          <div class="pat-row">
+            <div class="pi"><div class="pi-l">Usually</div><div class="pi-v">Social settings</div></div>
+            <div class="pi"><div class="pi-l">Trend</div><div class="pi-v trend-up">Going up ↑</div></div>
+          </div>
+        </div>
+        <div class="pat-card">
+          <div class="pat-hd"><span class="pat-name">Delivery</span><span class="chip med">Holding steady</span></div>
+          <div class="pat-desc">Late-night ordering is stable. Post-midnight scrolling is the main trigger.</div>
+          <div class="pat-row">
+            <div class="pi"><div class="pi-l">Usually</div><div class="pi-v">After midnight scroll</div></div>
+            <div class="pi"><div class="pi-l">Trend</div><div class="pi-v trend-fl">Stable →</div></div>
+          </div>
+        </div>
+        <div class="pat-card">
+          <div class="pat-hd"><span class="pat-name">Shopping</span><span class="chip lo">Getting better</span></div>
+          <div class="pat-desc">Impulse buys are down this month. Weekend social still a trigger.</div>
+          <div class="pat-row">
+            <div class="pi"><div class="pi-l">Usually</div><div class="pi-v">Weekend social</div></div>
+            <div class="pi"><div class="pi-l">Trend</div><div class="pi-v trend-dn">Improving ↓</div></div>
+          </div>
+        </div>
+        <div style="font-size:8px;color:var(--m2);text-align:center;letter-spacing:0.1em;margin-top:6px">Ordered by where awareness is most fragile — not spend.</div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid three" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">Replaces pie charts</div><div class="anno-body">No rainbow bars, no spending summaries, no accounting visuals. These <strong>answer the wrong question.</strong> GATE answers: where am I least aware right now?</div></div>
+    <div class="anno"><div class="anno-title">Behavioral triggers</div><div class="anno-body">"After midnight scroll" — not "discretionary late-night expenditure." <strong>The vocabulary is human</strong> and instantly recognizable. Users see themselves, not data.</div></div>
+    <div class="anno"><div class="anno-title">Trend language</div><div class="anno-body">Going up / Stable / Improving — never red percentages or failure framing. <strong>The direction matters. The judgment does not.</strong></div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ ADVISOR ══ -->
+<div class="stage" id="s-advisor">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 07 / 10</div>
+    <div class="stage-title">Observant.<br><em>Not a mascot.</em></div>
+    <div class="stage-sub">The Advisor speaks only when it notices something real. Never initiates small talk. Never coaches. Always explains its reasoning in plain data.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">23:14</span><div class="pdots"><div class="pd on"></div><div class="pd on"></div><div class="pd on"></div></div></div>
+      <div class="slabel">07 / 10 — Advisor</div>
+      <div class="sbody">
+        <div class="adv-head">
+          <div class="adv-av"><svg width="18" height="18" viewBox="0 0 28 28" fill="none"><path d="M4 4 H24 V10 H10 V24 H4 Z M13 14 H18 V24 H13 Z M18 14 H24 V18 H18 Z" fill="#0a0a08"/></svg></div>
+          <div><div class="adv-name">Advisor</div><div class="adv-sub">— noticing 4 patterns</div></div>
+        </div>
+        <div class="msg">
+          <div class="msg-t">23:14</div>
+          <div class="bubble">3 of your last 4 late-night delivery orders happened after <strong>90+ minutes of scrolling.</strong></div>
+          <div><span class="reply-chip">Why does this keep happening?</span></div>
+        </div>
+        <div class="msg">
+          <div class="msg-t">23:14</div>
+          <div class="bubble">It looks like a <strong>timing pattern</strong> more than a hunger pattern. Most happen late — not during the day when you're active.</div>
+        </div>
+        <div class="why-box">
+          <div class="why-lbl">Why am I seeing this?</div>
+          <div class="why-row"><span class="wk">This week · delivery</span><span class="wv">$285</span></div>
+          <div class="why-row"><span class="wk">Your usual week</span><span class="wv">$120</span></div>
+          <div class="why-row"><span class="wk">Comfort zone left</span><span class="wv">$15</span></div>
+        </div>
+        <div class="adv-input">
+          <span class="adv-ph">ask the advisor</span>
+          <div class="adv-send"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="M2 10 L10 6 L2 2 L2 5 L7 6 L2 7 Z" fill="rgba(240,165,0,0.8)"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid three" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">Always "Advisor"</div><div class="anno-body">Never "Coach," "AI," or a mascot name. <strong>The naming frames the relationship precisely</strong> — an observer that reflects, not a guide that directs.</div></div>
+    <div class="anno"><div class="anno-title">Contextual only</div><div class="anno-body">The Advisor never opens with "How can I help?" It speaks only when it has noticed something real. <strong>Silence is a feature.</strong></div></div>
+    <div class="anno"><div class="anno-title">Raw data always shown</div><div class="anno-body">Every message surfaces its reasoning. <strong>Nothing is hidden.</strong> The user always knows exactly what the Advisor saw and why it spoke up.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ WEEKLY ══ -->
+<div class="stage" id="s-weekly">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 08 / 10</div>
+    <div class="stage-title">Reflection.<br><em>Not punishment.</em></div>
+    <div class="stage-sub">Sunday evening. No total spend shown. No pie chart. No guilt. Just three observations in plain language, and an invitation to begin the next week.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">18:00</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">08 / 10 — Weekly reset</div>
+      <div class="sbody">
+        <div class="eyebrow">Week 47 · Sunday 18:00</div>
+        <div style="font-size:11px;color:var(--m2);margin-bottom:6px">Weekly reset</div>
+        <div class="wk-num">3</div>
+        <div class="wk-ctx">calm wins this week.</div>
+        <div class="hdiv"></div>
+        <div class="wi"><div><div class="wi-ttl">Dining overspend</div><div class="wi-dsc">Held below your usual Friday amount on 3 of 4 evenings.</div></div><div class="wi-badge held">Held</div></div>
+        <div class="wi"><div><div class="wi-ttl">Late-night delivery</div><div class="wi-dsc">2 fewer orders than your 6-week average.</div></div><div class="wi-badge better">Better</div></div>
+        <div class="wi"><div><div class="wi-ttl">Weekend impulse</div><div class="wi-dsc">No new pattern spotted this week.</div></div><div class="wi-badge noticed">Noticed</div></div>
+        <button class="btn-reset">↻ Start week 48</button>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">A win is a held intention</div><div class="anno-body">The number at the top counts <strong>awareness wins, not saved dollars.</strong> "3" means the user made 3 conscious choices — not that they spent $X less.</div></div>
+    <div class="anno"><div class="anno-title">Three outcome words only</div><div class="anno-body"><strong>Held / Better / Noticed</strong> — that's the full emotional vocabulary. Nothing failed. Nothing missed. Reflection, not scorekeeping.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ TRUST ══ -->
+<div class="stage" id="s-trust">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 09 / 10</div>
+    <div class="stage-title">A trustworthy system<br><em>by design.</em></div>
+    <div class="stage-sub">Trust is not a marketing surface — it's the architecture. Every permission is individually toggleable. Location is always optional. Data deletion is one tap.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">09 / 10 — Your data</div>
+      <div class="sbody">
+        <div class="eyebrow">Settings · Privacy</div>
+        <div class="headline" style="font-size:17px">Your data is yours.<br><em>Always.</em></div>
+        <div class="hdiv"></div>
+        <div class="trust-box">
+          <div class="trust-hd">What GATE can see</div>
+          <div class="trust-row">
+            <div class="trust-num">01</div>
+            <div class="trust-body">
+              <div class="trust-title">Transaction data</div>
+              <div class="trust-desc">Read-only via Open Banking. Used only to notice patterns.</div>
+            </div>
+            <div class="trust-toggle"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="trust-row">
+            <div class="trust-num">02</div>
+            <div class="trust-body">
+              <div class="trust-title">Notifications</div>
+              <div class="trust-desc">Quiet alerts before harder spending moments.</div>
+            </div>
+            <div class="trust-toggle"><div class="toggle-knob"></div></div>
+          </div>
+          <div class="trust-row">
+            <div class="trust-num">03</div>
+            <div class="trust-body">
+              <div class="trust-title">Location (optional)</div>
+              <div class="trust-desc">Helps improve timing. App works fully without it.</div>
+            </div>
+            <div class="trust-toggle" style="background:var(--c3);border:0.5px solid var(--br2)"><div class="toggle-knob" style="margin-left:auto"></div></div>
+          </div>
+        </div>
+        <div class="trust-box">
+          <div class="trust-hd">What GATE never does</div>
+          <div class="trust-row">
+            <div class="trust-num">✕</div>
+            <div class="trust-body"><div class="trust-title">Sells your data</div><div class="trust-desc">No advertising. No third-party sharing. Ever.</div></div>
+          </div>
+          <div class="trust-row">
+            <div class="trust-num">✕</div>
+            <div class="trust-body"><div class="trust-title">Blocks payments</div><div class="trust-desc">GATE never executes or intercepts a transaction.</div></div>
+          </div>
+        </div>
+        <div style="background:var(--c2);border-radius:var(--rx);border:0.5px solid rgba(220,80,80,0.2);padding:10px 12px;margin-top:8px">
+          <div style="font-size:9px;color:rgba(220,80,80,0.7);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:3px">Delete everything</div>
+          <div style="font-size:10px;color:var(--m2);line-height:1.5">One tap removes every signal we hold — patterns, history, preferences. Permanent.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">Trust is first-class UI</div><div class="anno-body">This screen is not buried in settings — it's <strong>accessible from anywhere.</strong> The privacy contract is part of the product experience, not a legal footnote.</div></div>
+    <div class="anno"><div class="anno-title">Location is always optional</div><div class="anno-body">The toggle is off by default. The copy says: <strong>"App works fully without it."</strong> This builds more trust than any feature ever could.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- ══ MODES ══ -->
+<div class="stage" id="s-modes">
+<div class="scene">
+  <div class="stage-hd">
+    <div class="stage-n">Screen 10 / 10</div>
+    <div class="stage-title">A layer, not a leash.<br><em>Four modes. One autonomy.</em></div>
+    <div class="stage-sub">The user decides how much GATE surrounds their spending. Every mode is one tap to change. This screen proves the product respects the user completely.</div>
+  </div>
+  <div class="scene-row solo">
+    <div class="phone tall">
+      <div class="notch"><span class="ptime">9:41</span><div class="pdots"><div class="pd on"></div><div class="pd"></div><div class="pd"></div></div></div>
+      <div class="slabel">10 / 10 — Modes</div>
+      <div class="sbody">
+        <div class="eyebrow">Settings · How GATE shows up</div>
+        <div class="headline" style="font-size:17px">How much should<br>GATE <em>notice?</em></div>
+        <div class="hdiv"></div>
+        <div class="mode-item" id="m1" onclick="selMode(1)">
+          <div class="mode-hd"><span class="mode-name">Observe</span></div>
+          <div class="mode-desc">Awareness only. No prompts before purchases.</div>
+          <div class="trust-pips"><div class="tpip on"></div><div class="tpip"></div><div class="tpip"></div><div class="tpip"></div></div>
+        </div>
+        <div class="mode-item sel" id="m2" onclick="selMode(2)">
+          <div class="mode-hd"><span class="mode-name">Gentle</span><span class="mode-tag">current</span></div>
+          <div class="mode-desc">A pause at harder moments. Always easy to dismiss.</div>
+          <div class="trust-pips"><div class="tpip on"></div><div class="tpip on"></div><div class="tpip"></div><div class="tpip"></div></div>
+        </div>
+        <div class="mode-item" id="m3" onclick="selMode(3)">
+          <div class="mode-hd"><span class="mode-name">Active</span></div>
+          <div class="mode-desc">Checkpoints on most discretionary moments.</div>
+          <div class="trust-pips"><div class="tpip on"></div><div class="tpip on"></div><div class="tpip on"></div><div class="tpip"></div></div>
+        </div>
+        <div class="mode-item" id="m4" onclick="selMode(4)">
+          <div class="mode-hd"><span class="mode-name">Reset</span></div>
+          <div class="mode-desc">Pause a category for a set time. You choose when it ends.</div>
+          <div class="trust-pips"><div class="tpip on"></div><div class="tpip on"></div><div class="tpip on"></div><div class="tpip on"></div></div>
+        </div>
+        <div class="gate-notice">GATE never blocks payments.<br>You're always fully in control.</div>
+      </div>
+    </div>
+  </div>
+  <div class="annos-grid" style="margin-top:16px">
+    <div class="anno"><div class="anno-title">One tap, no confirmation</div><div class="anno-body">Every mode switches instantly. No "are you sure?" wall. <strong>Adult product, adult defaults.</strong> Reversibility is a trust signal, not a risk.</div></div>
+    <div class="anno"><div class="anno-title">Reset is self-imposed</div><div class="anno-body">The hardest mode is chosen <strong>by the user, for the user.</strong> It requires a return date — never permanent, never punitive. This is the product's most radical act of respect.</div></div>
+  </div>
+</div>
+</div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.stage').forEach(s => s.classList.remove('show'));
+  document.querySelectorAll('.flow-btn').forEach(b => b.classList.remove('on'));
+  document.getElementById('s-' + id).classList.add('show');
+  btn.classList.add('on');
+}
+
+function selMode(n) {
+  for(let i=1;i<=4;i++){
+    const el = document.getElementById('m'+i);
+    el.classList.remove('sel');
+    const tag = el.querySelector('.mode-tag');
+    if(tag) tag.remove();
+  }
+  const sel = document.getElementById('m'+n);
+  sel.classList.add('sel');
+  const tag = document.createElement('span');
+  tag.className = 'mode-tag';
+  tag.textContent = 'current';
+  sel.querySelector('.mode-hd').appendChild(tag);
+}
+
+let ringTimer = null, ringVal = 60;
+function startRing() {
+  if(ringTimer) return;
+  ringVal = 60;
+  const prog = document.getElementById('ring-progress');
+  const num = document.getElementById('ring-num');
+  if(!prog || !num) return;
+  const circ = 238.76;
+  ringTimer = setInterval(() => {
+    ringVal--;
+    if(num) num.textContent = ringVal;
+    if(prog) prog.setAttribute('stroke-dashoffset', ((60 - ringVal) / 60) * circ);
+    if(ringVal <= 0) { clearInterval(ringTimer); ringTimer = null; ringVal = 60; }
+  }, 1000);
+}
+function resetRing() {
+  if(ringTimer){ clearInterval(ringTimer); ringTimer = null; }
+  const prog = document.getElementById('ring-progress');
+  const num = document.getElementById('ring-num');
+  ringVal = 60;
+  if(prog) prog.setAttribute('stroke-dashoffset', 0);
+  if(num) num.textContent = 60;
+}
+
+document.getElementById('s-countdown').addEventListener('mouseenter', () => {
+  startRing();
+});
+document.getElementById('s-countdown').addEventListener('mouseleave', () => {
+  resetRing();
+});
+</script>
